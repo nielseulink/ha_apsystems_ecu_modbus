@@ -276,6 +276,15 @@ def scan_inverters(
     return found
 
 
+def test_port(host: str, port: int, timeout: float) -> bool:
+    """Return True if the Modbus TCP port accepts a connection."""
+    try:
+        with socket.create_connection((host, port), timeout=timeout):
+            return True
+    except OSError:
+        return False
+
+
 def test_connection(host: str, port: int, timeout: float) -> bool:
     """Return True if at least one inverter responds on the ECU."""
     return len(scan_inverters(host, port, timeout, max_units=8)) > 0

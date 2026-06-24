@@ -1,4 +1,4 @@
-"""Config and options flows for APsystems ECU-R."""
+"""Config and options flows for APsystems ECU SunSpec."""
 
 from __future__ import annotations
 
@@ -15,14 +15,17 @@ from homeassistant.helpers import selector
 from .const import (
     CONF_INVERTERS,
     CONF_SCAN_INTERVAL,
+    CONF_SETUP_MODE,
     CONF_TIMEOUT,
     DEFAULT_PORT,
     DEFAULT_SCAN_INTERVAL,
     DEFAULT_TIMEOUT,
     DOMAIN,
     MAX_DISCOVERY_UNITS,
+    SETUP_MANUAL,
+    SETUP_SCAN,
 )
-from .modbus_client import scan_inverters, test_connection
+from .modbus_client import scan_inverters, test_port
 
 STEP_USER_DATA_SCHEMA = vol.Schema(
     {
@@ -30,10 +33,22 @@ STEP_USER_DATA_SCHEMA = vol.Schema(
         vol.Required(CONF_PORT, default=DEFAULT_PORT): int,
         vol.Required(CONF_TIMEOUT, default=DEFAULT_TIMEOUT): int,
         vol.Required(CONF_SCAN_INTERVAL, default=DEFAULT_SCAN_INTERVAL): int,
+        vol.Required(CONF_SETUP_MODE, default=SETUP_MANUAL): vol.In(
+            {
+                SETUP_MANUAL: "Enter unit IDs manually (recommended)",
+                SETUP_SCAN: "Scan for inverters (slow)",
+            }
+        ),
     }
 )
 
 MANUAL_INVERTER_SCHEMA = vol.Schema(
+    {
+        vol.Required("unit_ids"): str,
+    }
+)
+
+OPTIONS_MANUAL_SCHEMA = vol.Schema(
     {
         vol.Required("unit_id"): vol.All(vol.Coerce(int), vol.Range(min=1, max=247)),
         vol.Optional("serial"): str,
@@ -41,8 +56,30 @@ MANUAL_INVERTER_SCHEMA = vol.Schema(
 )
 
 
+def _parse_unit_ids(raw: str) -> list[int]:
+    """Parse comma-separated Modbus unit IDs."""
+    unit_ids: list[int] = []
+    for part in raw.replace(";", ",").split(","):
+        part = part.strip()
+        if not part:
+            continue
+        unit_id = int(part)
+        if not 1 <= unit_id <= 247:
+            raise ValueError(f"invalid unit id {unit_id}")
+        if unit_id not in unit_ids:
+            unit_ids.append(unit_id)
+    return unit_ids
+
+
+def _inverters_from_unit_ids(unit_ids: list[int]) -> list[dict[str, Any]]:
+    return [
+        {"unit_id": unit_id, "serial": None, "label": f"Unit {unit_id}"}
+        for unit_id in unit_ids
+    ]
+
+
 class ApsystemsConfigFlow(ConfigFlow, domain=DOMAIN):
-    """Handle config flow for APsystems ECU-R."""
+    """Handle config flow for APsystems ECU SunSpec."""
 
     VERSION = 1
 
@@ -56,6 +93,7 @@ class ApsystemsConfigFlow(ConfigFlow, domain=DOMAIN):
         self._port: int = DEFAULT_PORT
         self._timeout: int = DEFAULT_TIMEOUT
         self._scan_interval: int = DEFAULT_SCAN_INTERVAL
+        self._setup_mode: str = SETUP_MANUAL
         self._discovered: list[dict[str, Any]] = []
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> FlowResult:
@@ -65,18 +103,20 @@ class ApsystemsConfigFlow(ConfigFlow, domain=DOMAIN):
             self._port = user_input[CONF_PORT]
             self._timeout = user_input[CONF_TIMEOUT]
             self._scan_interval = user_input[CONF_SCAN_INTERVAL]
+            self._setup_mode = user_input[CONF_SETUP_MODE]
 
             try:
                 ok = await self.hass.async_add_executor_job(
-                    test_connection, self._host, self._port, self._timeout
+                    test_port, self._host, self._port, self._timeout
                 )
             except Exception:
                 ok = False
 
             if not ok:
                 errors["base"] = "cannot_connect"
-            else:
-                return await self.async_step_discover()
+            elif self._setup_mode == SETUP_MANUAL:
+                return await self.async_step_manual()
+            return await self.async_step_discover()
 
         return self.async_show_form(
             step_id="user",
@@ -129,10 +169,15 @@ class ApsystemsConfigFlow(ConfigFlow, domain=DOMAIN):
     async def async_step_manual(self, user_input: dict[str, Any] | None = None) -> FlowResult:
         errors: dict[str, str] = {}
         if user_input is not None:
-            unit_id = user_input["unit_id"]
-            serial = user_input.get("serial")
-            inverters = [{"unit_id": unit_id, "serial": serial, "label": serial or f"Unit {unit_id}"}]
-            return await self._create_entry(inverters)
+            try:
+                unit_ids = _parse_unit_ids(user_input["unit_ids"])
+            except ValueError:
+                errors["base"] = "invalid_unit_ids"
+            else:
+                if not unit_ids:
+                    errors["base"] = "invalid_unit_ids"
+                else:
+                    return await self._create_entry(_inverters_from_unit_ids(unit_ids))
 
         return self.async_show_form(
             step_id="manual",
@@ -225,7 +270,7 @@ class ApsystemsOptionsFlow(OptionsFlow):
 
     async def async_step_add_manual(self, user_input: dict[str, Any] | None = None) -> FlowResult:
         if user_input is None:
-            return self.async_show_form(step_id="add_manual", data_schema=MANUAL_INVERTER_SCHEMA)
+            return self.async_show_form(step_id="add_manual", data_schema=OPTIONS_MANUAL_SCHEMA)
 
         inverters = list(self.config_entry.data.get(CONF_INVERTERS, []))
         unit_id = user_input["unit_id"]

@@ -8,7 +8,8 @@
           "host": "Host",
           "port": "Port",
           "timeout": "Timeout (seconds)",
-          "scan_interval": "Scan interval (seconds)"
+          "scan_interval": "Scan interval (seconds)",
+          "setup_mode": "Setup method"
         }
       },
       "discover": {
@@ -19,19 +20,22 @@
         }
       },
       "manual": {
-        "title": "Add inverter manually",
-        "description": "No inverters were discovered automatically. Enter a Modbus unit ID manually.",
+        "title": "Add inverters manually",
+        "description": "Enter the Modbus unit IDs from the APsystems app, separated by commas.",
         "data": {
-          "unit_id": "Modbus unit ID",
-          "serial": "Serial number (optional)"
+          "unit_ids": "Modbus unit IDs"
+        },
+        "data_description": {
+          "unit_ids": "Example: 1, 2, 3"
         }
       }
     },
     "error": {
-      "cannot_connect": "Could not connect to the ECU-R or no inverters responded."
+      "cannot_connect": "Could not connect to the ECU on the given host and port.",
+      "invalid_unit_ids": "Enter one or more valid unit IDs between 1 and 247, e.g. 1, 2, 3."
     },
     "abort": {
-      "already_configured": "This ECU-R is already configured."
+      "already_configured": "This ECU is already configured."
     }
   },
   "options": {

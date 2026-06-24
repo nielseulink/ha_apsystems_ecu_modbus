@@ -8,7 +8,8 @@
           "host": "Host",
           "port": "Poort",
           "timeout": "Timeout (seconden)",
-          "scan_interval": "Scan-interval (seconden)"
+          "scan_interval": "Scan-interval (seconden)",
+          "setup_mode": "Setup-methode"
         }
       },
       "discover": {
@@ -19,19 +20,22 @@
         }
       },
       "manual": {
-        "title": "Omvormer handmatig toevoegen",
-        "description": "Geen omvormers automatisch gevonden. Vul handmatig een Modbus unit ID in.",
+        "title": "Omvormers handmatig toevoegen",
+        "description": "Vul de Modbus unit IDs uit de APsystems-app in, gescheiden door komma's.",
         "data": {
-          "unit_id": "Modbus unit ID",
-          "serial": "Serienummer (optioneel)"
+          "unit_ids": "Modbus unit IDs"
+        },
+        "data_description": {
+          "unit_ids": "Voorbeeld: 1, 2, 3"
         }
       }
     },
     "error": {
-      "cannot_connect": "Geen verbinding met de ECU-R of geen omvormers reageerden."
+      "cannot_connect": "Geen verbinding met de ECU op de opgegeven host en poort.",
+      "invalid_unit_ids": "Vul een of meer geldige unit IDs in tussen 1 en 247, bijv. 1, 2, 3."
     },
     "abort": {
-      "already_configured": "Deze ECU-R is al geconfigureerd."
+      "already_configured": "Deze ECU is al geconfigureerd."
     }
   },
   "options": {

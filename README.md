@@ -61,7 +61,8 @@ This integration is **not** in the default HACS store. Add it as a **custom repo
    - **Host** — e.g. `192.168.1.100`
    - **Port** — default `502`
    - **Timeout** & **scan interval** — default 5 s / 60 s
-4. Select discovered inverters or add them manually by Modbus unit ID.
+   - **Setup method** — choose **Enter unit IDs manually (recommended)** for instant setup, or **Scan for inverters** if you don't know the unit IDs
+4. For manual setup, enter unit IDs from the APsystems app, e.g. `1, 2, 3`.
 
 After setup you should see one **APsystems ECU-R** hub device and one device per configured micro inverter.
 

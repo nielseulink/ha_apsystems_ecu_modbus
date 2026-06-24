@@ -12,6 +12,10 @@ DEFAULT_PORT = 502
 DEFAULT_TIMEOUT = 5
 DEFAULT_SCAN_INTERVAL = 60
 
+CONF_SETUP_MODE = "setup_mode"
+SETUP_MANUAL = "manual"
+SETUP_SCAN = "scan"
+
 # SunSpec base address (raw holding register).
 SUNSPEC_BASE = 40000
 SUNS_SIGNATURE = (0x5375, 0x6E53)
