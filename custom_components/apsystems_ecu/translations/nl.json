@@ -2,8 +2,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "APsystems ECU-R",
-        "description": "Verbind met je APsystems ECU-R via Modbus TCP.",
+        "title": "APsystems ECU SunSpec",
+        "description": "Verbind met je APsystems ECU via Modbus TCP / SunSpec.",
         "data": {
           "host": "Host",
           "port": "Poort",

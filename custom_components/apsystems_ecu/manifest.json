@@ -1,6 +1,6 @@
 {
   "domain": "apsystems_ecu",
-  "name": "APsystems ECU-R",
+  "name": "APsystems ECU SunSpec",
   "codeowners": ["@nielseulink"],
   "config_flow": true,
   "documentation": "https://github.com/nielseulink/ha_apsystems_ecu",

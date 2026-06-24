@@ -1,5 +1,5 @@
 {
-  "name": "APsystems ECU-R",
+  "name": "APsystems ECU SunSpec",
   "render_readme": true,
   "domains": ["sensor"],
   "homeassistant": "2024.1.0"
