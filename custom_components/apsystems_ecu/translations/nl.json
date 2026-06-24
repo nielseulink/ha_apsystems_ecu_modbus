@@ -1,0 +1,64 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "APsystems ECU-R",
+        "description": "Verbind met je APsystems ECU-R via Modbus TCP.",
+        "data": {
+          "host": "Host",
+          "port": "Poort",
+          "timeout": "Timeout (seconden)",
+          "scan_interval": "Scan-interval (seconden)"
+        }
+      },
+      "discover": {
+        "title": "Selecteer omvormers",
+        "description": "{count} omvormer(s) gevonden. Selecteer welke je wilt toevoegen.",
+        "data": {
+          "selected": "Omvormers"
+        }
+      },
+      "manual": {
+        "title": "Omvormer handmatig toevoegen",
+        "description": "Geen omvormers automatisch gevonden. Vul handmatig een Modbus unit ID in.",
+        "data": {
+          "unit_id": "Modbus unit ID",
+          "serial": "Serienummer (optioneel)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Geen verbinding met de ECU-R of geen omvormers reageerden."
+    },
+    "abort": {
+      "already_configured": "Deze ECU-R is al geconfigureerd."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Omvormers beheren",
+        "data": {
+          "action": "Actie"
+        }
+      },
+      "rescan": {
+        "title": "Omvormers opnieuw scannen",
+        "data": {
+          "selected": "Omvormers"
+        }
+      },
+      "add_manual": {
+        "title": "Omvormer handmatig toevoegen",
+        "data": {
+          "unit_id": "Modbus unit ID",
+          "serial": "Serienummer (optioneel)"
+        }
+      }
+    },
+    "abort": {
+      "no_inverters_found": "Geen omvormers gevonden tijdens scan.",
+      "already_configured": "Deze omvormer is al geconfigureerd."
+    }
+  }
+}

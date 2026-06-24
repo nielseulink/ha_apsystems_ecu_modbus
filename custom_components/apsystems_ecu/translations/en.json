@@ -1,0 +1,64 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "APsystems ECU-R",
+        "description": "Connect to your APsystems ECU-R via Modbus TCP.",
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "timeout": "Timeout (seconds)",
+          "scan_interval": "Scan interval (seconds)"
+        }
+      },
+      "discover": {
+        "title": "Select inverters",
+        "description": "Found {count} inverter(s). Select which ones to add.",
+        "data": {
+          "selected": "Inverters"
+        }
+      },
+      "manual": {
+        "title": "Add inverter manually",
+        "description": "No inverters were discovered automatically. Enter a Modbus unit ID manually.",
+        "data": {
+          "unit_id": "Modbus unit ID",
+          "serial": "Serial number (optional)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the ECU-R or no inverters responded."
+    },
+    "abort": {
+      "already_configured": "This ECU-R is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Manage inverters",
+        "data": {
+          "action": "Action"
+        }
+      },
+      "rescan": {
+        "title": "Rescan inverters",
+        "data": {
+          "selected": "Inverters"
+        }
+      },
+      "add_manual": {
+        "title": "Add inverter manually",
+        "data": {
+          "unit_id": "Modbus unit ID",
+          "serial": "Serial number (optional)"
+        }
+      }
+    },
+    "abort": {
+      "no_inverters_found": "No inverters were found during scan.",
+      "already_configured": "This inverter is already configured."
+    }
+  }
+}

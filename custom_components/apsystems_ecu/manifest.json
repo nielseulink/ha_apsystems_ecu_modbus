@@ -1,0 +1,12 @@
+{
+  "domain": "apsystems_ecu",
+  "name": "APsystems ECU-R",
+  "codeowners": ["@nielseulink"],
+  "config_flow": true,
+  "documentation": "https://github.com/nielseulink/ha_apsystems_ecu",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/nielseulink/ha_apsystems_ecu/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
